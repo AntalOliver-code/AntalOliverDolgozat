@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -161,7 +162,31 @@ namespace AntalOliverDolgozat
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
+            int fog = 0;
+            int szab = 0;
+            int osszeg = 0;
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i])
+                {
+                    fog++;
+                }
+                else
+                {
+                    szab++;
+                }
+            }
             Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+            Console.WriteLine($"Foglalt helyek száma: {fog}\t Szabad helyek száma: {szab}");
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i])
+                {
+                    osszeg += HelyAra(i + 1);
+                }
+            }
+            Console.WriteLine($"A foglalásokból származó bevétel: {osszeg} Ft.");
+            Console.WriteLine($"A kihasználtság: {fog / 20 * 100}");
         }
 
         // 5. FELADAT – 15 pont
