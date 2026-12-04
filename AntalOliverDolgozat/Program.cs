@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace AntalOliverDolgozat
@@ -29,13 +30,24 @@ namespace AntalOliverDolgozat
 
                 switch (valasztas)
                 {
-                    case 1: HelyekKiirasa(); break;
-                    case 2: Foglalas(); break;
-                    case 3: Lemondas(); break;
-                    case 4: Statisztika(); break;
-                    case 5: ElsoSzabadHely(); break;
+                    case 1:
+                        HelyekKiirasa();
+                        break;
+                    case 2:
+                        Foglalas();
+                        break;
+                    case 3:
+                        Lemondas();
+                        break;
+                    case 4:
+                        Statisztika();
+                        break;
+                    case 5:
+                        ElsoSzabadHely();
+                        break;
                     case 0: return;
-                    default: Console.WriteLine("Nincs ilyen menüpont."); break;
+                    default: Console.WriteLine("Nincs ilyen menüpont.");
+                        break;
                 }
             }
         }
@@ -103,12 +115,47 @@ namespace AntalOliverDolgozat
         private static void Foglalas()
         {
             Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            int valasztas = SzamBekeres("Helyszám (1–20): ");
+            if (valasztas > 0 && valasztas < 21)
+            {
+                if (Foglalt[valasztas - 1])
+                {
+                    Console.WriteLine("Ez a hely már foglalt!");
+                }
+                else
+                {
+                    Console.WriteLine("Sikeres vásárlás!");
+                    Console.WriteLine($"Jegy ára: {HelyAra(valasztas)}");
+                    Foglalt.SetValue(true, valasztas - 1);
+                }
+            }
+            else
+            {
+                Console.WriteLine("Hibás helyszám!");
+            }
         }
 
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
             Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            int valasztas = SzamBekeres("Helyszám (1–20): ");
+            if (valasztas > 0 && valasztas < 21)
+            {
+                if (Foglalt[valasztas - 1])
+                {
+                    Console.WriteLine("Sikeres lemondás!");
+                    Foglalt.SetValue(false, valasztas - 1);
+                }
+                else
+                {
+                    Console.WriteLine("Ez a hely nincs lefoglalva. Nem lehet lemondani!");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Hibás helyszám!");
+            }
         }
 
         // 4. FELADAT – 25 pont
