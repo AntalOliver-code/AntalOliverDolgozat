@@ -192,7 +192,24 @@ namespace AntalOliverDolgozat
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
+            int sorszam = 0;
             Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (!Foglalt[i])
+                {
+                    sorszam = i + 1;
+                    break;
+                }
+            }
+            if (sorszam == 0)
+            {
+                Console.WriteLine("Nincs szabad hely!");
+            }
+            else
+            {
+                Console.WriteLine($"Az első szabad hely sorszáma: {sorszam}.");
+            }
         }
     }
 }
