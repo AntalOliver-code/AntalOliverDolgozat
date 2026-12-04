@@ -10,7 +10,7 @@ namespace AntalOliverDolgozat
         // Az ülőhelyek egyszerű számozott listát alkotnak: 1, 2, ..., 20.
         // Egyetlen, EGYDIMENZIÓS tömb: false = szabad, true = foglalt.
         private static bool[] Foglalt = new bool[20];
-
+        //tzt
         private static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
